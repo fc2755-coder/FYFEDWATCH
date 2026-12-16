@@ -1,0 +1,5 @@
+# 本地预览与临时文件
+__pycache__/
+*.pyc
+data/r*.txt
+data/warsh_presconf.txt

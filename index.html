@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美联储政策跟踪 · 2026年12月</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="hd">
+      <div>
+        <div class="brand">FEDWATCH · 政策跟踪</div>
+        <h1>美联储加息周期跟踪</h1>
+      </div>
+      <div class="stamp">
+        政策利率 <b>4.00%–4.25%</b> · 12/9 全票加息(12:0)<br>
+        CME 2026-12-16 · 市场 12-15收盘 · 通胀10月 · 失业率11月
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#p1"><b>一、市场预期</b></a>
+  <a href="#s11">1.1 CME加息预期</a><a href="#s12">1.2 机构定价</a>
+  <a href="#s13">1.3 美债定价</a>
+  <a href="#p2"><b>二、美联储情况</b></a>
+  <a href="#s21">2.1 点阵图</a><a href="#s22">2.2 泰勒规则</a>
+  <a href="#s23">2.3 初请·扩散</a><a href="#s24">2.4 票委态度</a>
+</div></nav>
+
+<div class="wrap">
+
+<div class="verdict">
+  <div class="vh"><span class="tag">核心分歧</span>市场与联储对"终点在哪"给出不同答案</div>
+  <div class="vg">
+    <div class="vc a"><div class="k">CME 2027峰值</div><div class="v amber">+51<small>bp</small></div>
+      <div class="n">6/9见顶，年末回落至+37bp<br><b>已在定价2027下半年降息</b></div></div>
+    <div class="vc r"><div class="k">点阵图 2027</div><div class="v red">+50~75<small>bp</small></div>
+      <div class="n">2028年才降息<br><b>与CME冲突</b></div></div>
+    <div class="vc r"><div class="k">泰勒规则基准</div><div class="v red">+114<small>bp</small></div>
+      <div class="n">r*=1.4% → 合理利率5.39%<br>当前上沿4.25%</div></div>
+    <div class="vc r"><div class="k">通胀扩散指数</div><div class="v red">52<small>%</small></div>
+      <div class="n">199个PCE分项涨幅超3%<br>疫情前32%</div></div>
+    <div class="vc g"><div class="k">初请四周均值</div><div class="v green">19.2<small>万</small></div>
+      <div class="n">2018年以来最低<br>就业不构成制约</div></div>
+  </div>
+</div>
+
+<!-- ================= 一、市场预期 ================= -->
+<div class="part" id="p1">
+  <div class="part-h"><span class="pno">一</span>市场预期
+    <span class="psub">市场真金白银在定价什么 · 4个层次</span></div>
+</div>
+
+<!-- 1.1 CME -->
+<section class="blk" id="s11">
+  <div class="bh"><span class="no">1.1</span><h2>CME 加息预期</h2><span class="sub">联邦基金期货隐含概率分布</span></div>
+  <div class="q a"><span class="lbl">回答</span>市场认为每次会议加到多少？<b>概率最高区间从1月的425-450，3月起稳定在450-475（即累计加息2次）</b>。</div>
+
+  <div class="pn"><div class="pt">各次会议的利率区间概率分布</div>
+    <div class="pq">横轴为政策利率目标区间，纵轴为会议日期。颜色越深概率越高。<b>当前区间 400-425</b></div>
+    <div id="c_cme" class="chart lg"></div>
+    <div class="cmeleg">
+      <span><i style="background:#bfe3f5;border:1px solid #8fc9e6"></i><b>蓝色 = 该次会议政策利率大概率的目标区间</b></span>
+      <span><i style="background:#fff;border:1px solid #e3e6ea"></i>其他区间</span>
+    </div>
+    <div class="cap"><span class="k">读法</span> 1月会议 82.7% 落在 <b>425-450</b>（加息1次）；3月 53.9% 落在 <b>450-475</b>（累计2次）；此后众数区间<b>不再上移</b>——市场定价<b>3月后停止加息</b></div>
+  </div>
+
+  <div class="g2 mt">
+    <div class="pn"><div class="pt">CME 隐含的加息路径（期望值）</div>
+      <div class="pq">按概率加权计算的期望政策利率，减去当前中值4.125%</div>
+      <div id="c_cumpath" class="chart"></div>
+      <div class="cap"><span class="k">关键发现</span> <b>驼峰形态</b>：6/9见顶 <b class="red">+50.8bp</b>，随后回落至11/17的 <b class="amber">+36.9bp</b>。<b>市场已在定价2027下半年降息约0.5次</b>——这与点阵图"2028年才降息"直接冲突</div></div>
+    <div class="pn"><div class="pt">逐次会议关键读数</div>
+      <div class="pq">概率最高区间 + 期望累计加息</div>
+      <div class="tw"><table>
+        <thead><tr><th>会议</th><th>众数区间</th><th class="num">概率</th><th class="num">期望累计</th></tr></thead>
+        <tbody>
+          <tr><td><b>1/27/2027</b></td><td>425-450</td><td class="num">82.7%</td><td class="num red">+20.7bp</td></tr>
+          <tr><td><b>3/17/2027</b></td><td>450-475</td><td class="num">53.9%</td><td class="num red">+37.0bp</td></tr>
+          <tr><td><b>4/28/2027</b></td><td>450-475</td><td class="num">50.2%</td><td class="num red">+43.7bp</td></tr>
+          <tr style="background:var(--amberbg)"><td><b>6/9/2027</b></td><td>450-475</td><td class="num">44.7%</td><td class="num red"><b>+50.8bp 峰值</b></td></tr>
+          <tr><td><b>7/28/2027</b></td><td>450-475</td><td class="num">43.8%</td><td class="num">+49.7bp</td></tr>
+          <tr><td><b>9/15/2027</b></td><td>450-475</td><td class="num">41.4%</td><td class="num amber">+46.7bp</td></tr>
+          <tr><td><b>11/17/2027</b></td><td>450-475</td><td class="num">33.5%</td><td class="num amber">+36.9bp</td></tr>
+        </tbody>
+      </table></div>
+      <div class="cap"><span class="k">信号</span> 11/17出现 <b>3.1%</b> 的降息概率（350-375/375-400区间），且400-425概率回升至14.4%——<b>市场预期年内转向</b></div></div>
+  </div>
+</section>
+
+<!-- 1.2 机构 -->
+<section class="blk" id="s12">
+  <div class="bh"><span class="no">1.2</span><h2>外资机构观点</h2><span class="sub">2027年加息幅度 · 终点时点 · 观点变化</span></div>
+  <div class="q"><span class="lbl">回答</span>机构怎么看？<b>分歧很大</b>：从花旗的"2027年转降息"到摩根士丹利的"连加三次"，跨度超过125bp。<b>注意观点的时点与变化方向</b>。</div>
+
+  <div class="pn"><div class="pt">机构观点明细：最新时点与相较过去的变化</div>
+    <div class="pq">按鹰鸽排序。<b>"变化"列是判断机构是否在转向的关键</b></div>
+    <div class="tw"><table>
+      <thead><tr><th>机构</th><th class="num">2027加息</th><th>终点时点</th><th>观点时间</th><th>相较过去的变化</th><th>核心逻辑</th></tr></thead>
+      <tbody>
+        <tr><td><b>摩根士丹利</b></td><td class="num red"><b>+75bp</b></td><td>1月、3月、4月连加三次</td><td>2026-12-11</td><td><span class="badge bh_">维持最鹰</span> 全场唯一看三次加息</td><td>认为通胀黏性被低估</td></tr>
+        <tr style="background:var(--amberbg)"><td><b>高盛</b></td><td class="num red">+50bp</td><td><b>最后一次加息提前至1月</b></td><td><b>2026-12-16</b></td><td><span class="badge bh_">终点前移</span> 从3月→1月<br><span class="mini">幅度未变，但节奏判断改变</span></td><td>因威廉姆斯暗示<b>不太可能维持渐进式加息节奏</b>，故提前终点</td></tr>
+        <tr><td><b>德意志银行</b></td><td class="num">+50bp</td><td>1月、3月各25bp</td><td>2026-12-14</td><td><span class="badge bm_">交易止损</span> 因10Y-2Y收窄至11.7bp<br><span class="mini">已退出陡峭化交易</span></td><td>曲线形态不支持继续陡峭化</td></tr>
+        <tr><td><b>瑞银</b></td><td class="num">+50bp</td><td>1月、3月各25bp</td><td>2026-12-10</td><td><span class="badge bh_">上调</span> 此前仅预测3月一次<br><span class="mini">本次新增1月加息</span></td><td>通胀黏性超预期</td></tr>
+        <tr><td><b>荷兰国际集团</b></td><td class="num">+25bp</td><td>1月加息后转向</td><td>2026-12-15</td><td><span class="badge bm_">维持</span></td><td>"债券市场需要的不仅是通胀见顶，更是通胀放缓"</td></tr>
+        <tr><td><b>美银（调查）</b></td><td class="num">—</td><td><b>59%→2027Q1</b>；85%→7月前</td><td>2026-12-15</td><td><span class="badge bm_">月度调查</span> 38%选3月、21%选1月、14%选4月</td><td>买方共识比点阵图更接近CME</td></tr>
+        <tr><td><b>东方汇理</b></td><td class="num">—</td><td>—</td><td>2026-12-15</td><td><span class="badge bm_">警示</span></td><td>"市场或再度低估通胀"，看好长期通胀挂钩债券</td></tr>
+        <tr><td><b>SoFi</b></td><td class="num">—</td><td>谨慎推进</td><td>2026-12-15</td><td><span class="badge bm_">警示</span></td><td>"美联储如履薄冰"，需避免引发衰退</td></tr>
+        <tr style="background:var(--downbg)"><td><b>花旗</b></td><td class="num green">转降</td><td>预计2027年中后期降息</td><td>2026-12-11</td><td><span class="badge bd_">反向</span> 唯一看降息<br><span class="mini">认为政策利率预测下行风险大于上行</span></td><td>认为本轮是<b>"信号型"加息</b>而非"抑制型"，通胀降下来后可撤回</td></tr>
+      </tbody>
+    </table></div>
+    <div class="cap"><span class="k">关键变化</span> <b>高盛12/16把终点从3月提前到1月</b>（幅度未变、节奏改变）——这是最新且最重要的机构转向信号，触发因素是威廉姆斯当天的讲话</div>
+  </div>
+</section>
+
+<!-- 1.3 美债 -->
+<section class="blk" id="s13">
+  <div class="bh"><span class="no">1.3</span><h2>美债对加息的定价</h2><span class="sub">2Y vs 政策利率上沿 · 10Y-2Y 曲线</span></div>
+  <div class="q"><span class="lbl">回答</span>债券市场怎么定价？<b>2Y利差+47bp（定价继续加息），10Y-2Y仅+14bp（距倒挂一步之遥）</b>——两者都指向"接近尾声"。</div>
+
+  <div class="g2">
+    <div class="pn"><div class="pt">2Y美债 vs 政策利率上沿</div>
+      <div class="pq"><b>这张图回答：市场认为政策利率还会往哪走？</b>利差&gt;0 = 定价继续加息；&lt;0 = 定价降息</div>
+      <div id="c_spread" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> 当前 <b>+47bp</b>（年内高点9月+88bp）。<b>收窄是因为2Y在跌、不是政策利率在降</b>——市场在把加息终点往前挪，而非转向降息</div></div>
+    <div class="pn"><div class="pt">曲线形态：10Y-2Y 利差</div>
+      <div class="pq"><b>这张图回答：加息周期走到哪一步？</b>历史上每次加息终点都对应曲线倒挂或接近倒挂</div>
+      <div id="c_curve" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> 仅 <b>+14bp</b>（德银12/14报11.7bp，两年最低）。<b>再加息1–2次大概率倒挂</b>，对应周期尾声</div></div>
+  </div>
+
+  <div class="pn mt"><div class="pt">10Y 盈亏平衡通胀率（T10YIE）——通胀预期的市场定价</div>
+    <div class="pq"><b>这张图回答：市场认为未来10年通胀会是多少？</b>它由名义国债减去同期TIPS得出，是市场用真金白银投出的通胀预期</div>
+    <div id="c_bei" class="chart"></div>
+    <div class="cap"><span class="k">怎么读</span> ① <b>看绝对水平</b>：2.07% 略高于2%目标，说明市场认为通胀会长期略高于目标，但<b>没有脱锚</b>（脱锚通常指&gt;2.5%）；② <b>看方向</b>：从2026年高点回落说明市场对通胀的担忧在缓解；③ <b>看与政策的配合</b>：沃什反复引用此指标为"积极信号"，因为预期锚定是加息有效的前提——<b>若盈亏平衡持续上行，说明加息尚未奏效</b></div>
+  </div>
+
+  <div class="pn mt"><div class="pt">美债端关键指标</div>
+    <div class="tw"><table>
+      <thead><tr><th>指标</th><th class="num">当前</th><th>隐含定价</th><th>与CME是否一致</th></tr></thead>
+      <tbody>
+        <tr><td><b>2Y美债</b></td><td class="num">4.72%</td><td>相对上沿+47bp → 定价继续加息约2次</td><td><span class="badge bd_">一致</span> CME峰值+50.8bp</td></tr>
+        <tr><td><b>10Y-2Y利差</b></td><td class="num">+14bp</td><td>距倒挂1–2次加息 → 周期尾声</td><td><span class="badge bd_">一致</span> 支持"3月后停止"</td></tr>
+        <tr><td><b>10Y美债</b></td><td class="num">4.86%</td><td>长端未大幅上行，反映长期增长预期平稳</td><td><span class="badge bm_">中性</span></td></tr>
+        <tr><td><b>10Y实际利率</b></td><td class="num">2.78%</td><td>名义利率4.86% − 盈亏平衡2.07%。<b>实际利率高企压制风险资产</b>，且已高于r*1.4%达138bp</td><td><span class="badge bh_">偏鹰</span></td></tr>
+        <tr><td><b>10Y盈亏平衡通胀</b></td><td class="num">2.07%</td><td>市场定价未来10年通胀2.07%，<b>略高于目标但未脱锚</b>。沃什反复引用为积极信号</td><td><span class="badge bd_">偏鸽</span></td></tr>
+        <tr><td><b>30Y美债</b></td><td class="num">5.24%</td><td>曲线长端陡峭，反映期限溢价与财政担忧</td><td><span class="badge bm_">中性</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="cap"><span class="k">交叉验证</span> 美债端与CME<b>高度一致</b>：都定价"再加息约2次后停止"。<b>分歧不在债市内部，而在债市与点阵图之间</b></div>
+  </div>
+</section>
+
+<!-- ================= 二、美联储情况 ================= -->
+<div class="part" id="p2">
+  <div class="part-h"><span class="pno">二</span>美联储情况
+    <span class="psub">联储自己在想什么 · 4个层次</span></div>
+</div>
+
+<!-- 2.1 点阵图 -->
+<section class="blk" id="s21">
+  <div class="bh"><span class="no">2.1</span><h2>最新点阵图与前一次对比</h2><span class="sub">12月 vs 9月 SEP</span></div>
+  <div class="q r"><span class="lbl">回答</span>联储官员怎么预期？<b>三个月内近乎翻转</b>：主张2027加息者从8人增至17人，按兵不动或降息者从10人降至1人。</div>
+
+  <div class="g2">
+    <div class="pn"><div class="pt">点阵图：2027年加息次数分布（9月 vs 12月）</div>
+      <div class="pq">18人提交（沃什不提交点）。这是<b>官员主观预测</b>，非政策承诺</div>
+      <div id="c_dot" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> 主张加息者 <b>8人→17人</b>；按兵不动或降息者 <b>10人→1人</b>。<b>12月无人主张"只加1次"</b></div></div>
+    <div class="pn"><div class="pt">SEP 经济预测中值（9月 vs 12月）</div>
+      <div class="pq">同一批指标的上修方向</div>
+      <div id="c_sep" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> GDP、核心PCE、中性利率<b>三向齐升</b>。唯一偏鸽是失业率小幅上调（4.1%→4.2%）。18人中<b>17人</b>认为核心通胀有上行风险</div></div>
+  </div>
+
+  <div class="pn mt"><div class="pt">点阵图关键读数变化</div>
+    <div class="tw"><table>
+      <thead><tr><th>指标</th><th class="num">9月</th><th class="num">12月</th><th class="num">变化</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><b>2027年底政策利率</b></td><td class="num">4.1%</td><td class="num red"><b>4.6%</b></td><td class="num red"><b>+50bp</b></td><td>隐含2027年再加息2次</td></tr>
+        <tr><td><b>2028年底</b></td><td class="num">3.9%</td><td class="num">4.1%</td><td class="num red">+20bp</td><td>隐含2028年降息2次</td></tr>
+        <tr><td><b>2029年底</b></td><td class="num">3.6%</td><td class="num">3.6%</td><td class="num">0</td><td>未变</td></tr>
+        <tr><td><b>长期中性利率</b></td><td class="num">3.2%</td><td class="num red">3.4%</td><td class="num red">+20bp</td><td><b>限制性区间比历史周期窄</b></td></tr>
+        <tr><td><b>2027核心PCE</b></td><td class="num">2.5%</td><td class="num red">2.7%</td><td class="num red">+20bp</td><td>高于多数华尔街预测（高盛/大摩2.6%）</td></tr>
+        <tr><td><b>2027失业率</b></td><td class="num">4.1%</td><td class="num">4.2%</td><td class="num green">+10bp</td><td>偏鸽，但结合仍加息=重心完全偏向抗通胀</td></tr>
+        <tr><td><b>2026 GDP</b></td><td class="num">2.3%</td><td class="num red">2.9%</td><td class="num red">+60bp</td><td>生产率提升逻辑已纳入官方预测</td></tr>
+      </tbody>
+    </table></div>
+    <div class="cap"><span class="k">与CME的冲突</span> 点阵图定价2027年<b>+50~75bp且2028年才降息</b>；CME定价峰值<b>+51bp但年末已回落至+37bp</b>。<b>市场认为联储会提前转向</b></div>
+  </div>
+</section>
+
+<!-- 2.2 泰勒规则 -->
+<section class="blk" id="s22">
+  <div class="bh"><span class="no">2.2</span><h2>泰勒规则下的目标利率</h2><span class="sub">含核心PCE与失业率两个输入</span></div>
+  <div class="q r"><span class="lbl">回答</span>按当前数据，政策利率应该在哪？<b>基准测算5.39%，比当前上沿高114bp</b>。但这完全取决于核心PCE用哪个数。</div>
+
+  <div class="g4" style="margin-bottom:14px">
+    <div class="kp"><div class="k">核心PCE同比（10月）</div><div class="v red">3.26<small>%</small></div><div class="d">近三年新高 · 11月预估3.4%</div></div>
+    <div class="kp"><div class="k">失业率（11月）</div><div class="v green">4.0<small>%</small></div><div class="d">低于SEP长期假设4.2%</div></div>
+    <div class="kp"><div class="k">r* 实际中性利率</div><div class="v blue">1.4<small>%</small></div><div class="d">= SEP名义中性3.4% − 2%</div></div>
+    <div class="kp"><div class="k">泰勒规则目标利率</div><div class="v red">5.39<small>%</small></div><div class="d">vs 当前上沿4.25% → +114bp</div></div>
+  </div>
+
+  <div class="g2">
+    <div class="pn"><div class="pt">核心PCE：同比 / 6个月年化 / 3个月年化</div>
+      <div class="pq">泰勒规则的通胀输入项。沃什的"改善论据"在6个月口径</div>
+      <div id="c_pce" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> 6个月年化 3.86%→<b>2.98%</b>（沃什引用）；但3个月年化从2.20%反弹至 <b class="red">3.63%</b>。<b>短期动能重新加速</b></div></div>
+    <div class="pn"><div class="pt">失业率：当前 vs SEP长期假设</div>
+      <div class="pq">泰勒规则的就业输入项。u*−u 缺口决定政策方向</div>
+      <div id="c_un" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> 4.0% <b class="green">低于</b> SEP长期4.2%。泰勒规则中 u*−u = +0.2pct 的正贡献，<b>指向加息而非降息</b></div></div>
+  </div>
+
+  <div class="pn mt"><div class="pt">泰勒规则测算：i = r* + π + 0.5(π−2) + 0.5(u*−u)</div>
+    <div class="pq">关键：<b>r* 用实际中性利率，不是名义中性利率</b>。SEP长期联邦基金利率3.4%是名义中性 = r* + 通胀目标2%</div>
+    <div class="tw"><table>
+      <thead><tr><th>情景</th><th class="num">r*</th><th class="num">u*</th><th class="num">核心PCE</th><th class="num">失业率</th><th class="num">泰勒利率</th><th class="num">隐含加息</th><th>定位</th></tr></thead>
+      <tbody>
+        <tr style="background:var(--bluebg)"><td><b>基准（推荐）</b></td><td class="num"><b>1.4%</b></td><td class="num"><b>4.2%</b></td><td class="num"><b>3.26%</b></td><td class="num"><b>4.0%</b></td><td class="num blue"><b>5.39%</b></td><td class="num red"><b>+114bp</b></td><td><span class="badge bt_">基准</span> 参数全部由SEP推导，无自由度</td></tr>
+        <tr><td>低r*边界</td><td class="num">1.0%</td><td class="num">4.0%</td><td class="num">3.26%</td><td class="num">4.0%</td><td class="num">4.89%</td><td class="num red">+64bp</td><td><span class="badge bm_">下界</span> 保守估计</td></tr>
+        <tr><td>高r*边界</td><td class="num">1.5%</td><td class="num">4.4%</td><td class="num">3.26%</td><td class="num">4.0%</td><td class="num">5.59%</td><td class="num red">+134bp</td><td><span class="badge bm_">上界</span> 鹰派估计</td></tr>
+        <tr style="background:var(--amberbg)"><td><b>按SEP 2027预测通胀</b></td><td class="num">1.4%</td><td class="num">4.2%</td><td class="num"><b>2.70%</b></td><td class="num">4.2%</td><td class="num amber">4.55%</td><td class="num amber"><b>+30bp</b></td><td><span class="badge bm_">关键对照</span> 通胀如期回落则只需1次</td></tr>
+        <tr><td>按SEP 2027·低r*</td><td class="num">1.0%</td><td class="num">4.2%</td><td class="num">2.70%</td><td class="num">4.2%</td><td class="num green">4.05%</td><td class="num green">−20bp</td><td><span class="badge bd_">转向</span> 已指向降息</td></tr>
+      </tbody>
+    </table></div>
+    <div class="cap"><span class="k">易错点</span> 若把SEP长期名义中性 3.4% 直接当 r* 代入，会<b>重复计入通胀</b>，得出7.39%（虚高，已废弃）。<b>加息上限看"基准"那行：+114bp（约4–5次）</b></div>
+  </div>
+
+  <div class="pn mt"><div class="pt">动态推演：加息路径的自我收敛（含明确时点）</div>
+    <div class="pq"><b>静态基准 +114bp 是"通胀不变"的机械结果。但加息本身会压低通胀、推高失业率，缺口会内生收敛。</b>关键：政策传导有 12–18 个月滞后，而基数效应无滞后但只在特定月份生效——<b>两者时间线不同，必须分开算</b></div>
+
+    <div id="c_dyn" class="chart sm"></div>
+    <div class="tw"><table>
+      <thead><tr><th>情景</th><th>时点</th><th class="num">核心PCE</th><th class="num">失业率</th><th class="num">政策利率</th><th class="num">泰勒目标</th><th class="num">缺口</th><th>该时点发生了什么</th></tr></thead>
+      <tbody>
+        <tr style="background:var(--bluebg)"><td><b>静态基准</b></td><td>2026-12<br><span class="mini">当前</span></td><td class="num">3.26%</td><td class="num">4.0%</td><td class="num">4.25%</td><td class="num blue"><b>5.39%</b></td><td class="num red"><b>+114bp</b></td><td>传导尚未开始（9月首次加息仅3个月）</td></tr>
+
+        <tr><td rowspan="3"><b>A · 加息1次</b><br><span class="mini">1月加至4.50%</span></td><td>2027-01</td><td class="num">3.26%</td><td class="num">4.0%</td><td class="num">4.50%</td><td class="num">5.39%</td><td class="num red">+89bp</td><td>加息当月，<b>传导为零</b>；Q1油价同比仍+32.8%/+21.9%/+0.8%推升</td></tr>
+        <tr><td>2027-06</td><td class="num">2.96%</td><td class="num">4.1%</td><td class="num">4.50%</td><td class="num">4.89%</td><td class="num amber">+39bp</td><td><b>基数效应先行</b>：油价4月起同比转负（−25.5%）→ 核心PCE −0.3pct；9月加息传导初显（−0.1/+0.1）</td></tr>
+        <tr><td>2027-12</td><td class="num">2.81%</td><td class="num">4.2%</td><td class="num">4.50%</td><td class="num">4.62%</td><td class="num amber">+12bp</td><td>1月加息满12个月，传导显现（−0.15/+0.25）</td></tr>
+
+        <tr style="background:var(--downbg)"><td rowspan="4"><b>B · 加息2次</b><br><span class="mini">1月+3月加至4.75%</span></td><td>2027-03</td><td class="num">3.26%</td><td class="num">4.0%</td><td class="num">4.75%</td><td class="num">5.39%</td><td class="num red">+64bp</td><td>第2次加息当月，<b>传导仍为零</b></td></tr>
+        <tr style="background:var(--downbg)"><td>2027-06</td><td class="num">2.96%</td><td class="num">4.1%</td><td class="num">4.75%</td><td class="num">4.89%</td><td class="num amber">+14bp</td><td>基数效应先行，缺口快速收窄</td></tr>
+        <tr style="background:var(--downbg)"><td><b>2027-09</b></td><td class="num">2.76%</td><td class="num">4.3%</td><td class="num">4.75%</td><td class="num">4.49%</td><td class="num green"><b>−26bp</b></td><td><b>9月加息满12个月</b>，传导充分显现（−0.2/+0.3）</td></tr>
+        <tr style="background:var(--downbg)"><td><b>2027-12</b></td><td class="num">2.70%</td><td class="num">4.2%</td><td class="num">4.75%</td><td class="num">4.45%</td><td class="num green"><b>−30bp</b></td><td>通胀如期至SEP预测2.7%</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="cap"><span class="k">传导假设</span> ① <b>政策滞后12–18个月</b>：9月首次加息的效果要到2027年Q3才充分显现；② 100bp紧缩 → 失业率+0.5pp、核心PCE−0.5pp（FRB/US模型常用量级）；③ <b>基数效应无滞后</b>：WTI 2027年1–3月同比+32.8%/+21.9%/+0.8%仍推升，<b>4月起转负（−25.5%）</b>，对核心PCE约−0.3pct（美联储研究：炼油产品已推高核心PCE约0.4pct）</div>
+    <div class="cap"><span class="k">结论</span> <b>加息2次后，缺口在2027年9月由 +114bp 转为 −26bp</b>——泰勒规则开始指向降息。<b>这从模型上证明：再加2次（至4.75%）就是终点</b>，与CME峰值+50.8bp、点阵图+50~75bp相互印证。<b>时间点至关重要</b>：2027年上半年缺口仍为正（传导未到），下半年才转负——这正好解释了市场为何定价Q1连加、Q2后观望</div>
+  </div>
+  </div>
+
+  <div class="pn"><div class="pt">通胀每降0.1pct，合理利率缺口如何变化（静态敏感性）</div>
+    <div class="pq">固定 r*=1.4%、u*=4.2%、u=4.0%，只变核心PCE输入。<b>注：静态口径，未考虑加息本身的传导反馈</b></div>
+    <div id="c_sens" class="chart sm"></div>
+    <div class="cap"><span class="k">读法</span> 核心PCE 3.26%→<b class="red">+114bp</b>；3.0%→+75bp；2.7%→<b class="amber">+30bp</b>；2.5%→<b class="green">0bp</b></div>
+  </div>
+
+
+</section>
+
+<!-- 2.3 初请·扩散 -->
+<section class="blk" id="s23">
+  <div class="bh"><span class="no">2.3</span><h2>沃什最关注的两个指标</h2><span class="sub">就业中的初请失业金 · 通胀中的扩散指数</span></div>
+  <div class="q r"><span class="lbl">回答</span>沃什盯什么？12/9记者会原话：<b>"衡量劳动力市场潜在实力的最佳指标是初请失业金人数"</b>；<b>"199个PCE分项中52%涨幅超3%，远高于疫情前32%"</b>。</div>
+
+  <div class="g2">
+    <div class="pn"><div class="pt">通胀扩散指数：PCE分项涨幅超3%的占比</div>
+      <div class="pq">沃什亲自选定的指标。传统核心PCE只告诉你"平均涨多少"，这个告诉你"涨得有多普遍"</div>
+      <div id="c_diff" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> <b>52%</b> 意味着过半商品服务以超3%速度涨价 = 通胀<b>固化</b>而非局部冲击。疫情前20年均值32%。转向阈值 <b>40%</b></div></div>
+    <div class="pn"><div class="pt">周初请失业金与四周移动平均</div>
+      <div class="pq">沃什："四周移动平均值通常能告诉我们真实趋势，所以我很依赖这个指标"</div>
+      <div id="c_claims" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> 采用<b>对数坐标</b>：既能保留疫情峰值（528万），又能看清非疫情期的细节波动。<b>红虚线为2018年以来中位数22.2万</b>——当前19.2万低于中位约3万</div>
+    </div>
+    <div class="pn"><div class="pt">放大视图：剔除疫情异常期（2020-03～2021-06）</div>
+      <div class="pq">线性坐标、聚焦 <b>16–46 万</b> 区间。<b>这张图回答：除疫情外，初请到底在什么位置？</b></div>
+      <div id="c_claims2" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> 剔除疫情后可见：<b>2022年加息期约25万</b>（上一轮紧缩的参照），2023–2025年稳定在20–23万，<b>2026年下探至19.2万的历史最低</b>。这意味着当前就业比疫情前、2022年加息期都更紧</div>
+    </div>
+      </div>
+  </div>
+
+  <div class="pn mt"><div class="pt">两个指标对政策的合成含义</div>
+    <div class="tw"><table>
+      <thead><tr><th>指标</th><th class="num">当前</th><th>历史参照</th><th>距转向阈值</th><th>信号</th></tr></thead>
+      <tbody>
+        <tr><td><b>通胀扩散指数</b><span class="mini">199个PCE分项中12M涨幅&gt;3%占比</span></td><td class="num red"><b>52%</b></td><td>疫情前20年均值 32%</td><td class="num">需降至 <b>40%</b><span class="mini">差12pct</span></td><td><span class="badge bh_">不支持停手</span></td></tr>
+        <tr><td><b>初请四周均值</b><span class="mini">周初请4周移动平均</span></td><td class="num green"><b>19.18万</b></td><td>2018年以来<b>最低</b>（0.2%分位）</td><td class="num">需升至 <b>25万</b><span class="mini">差5.8万</span></td><td><span class="badge bh_">不支持停手</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="cap"><span class="k">合成判断</span> 组合为 <b>"通胀广度高 + 就业极强"</b>——恰是最需继续收紧的组合。沃什的判断标准是"确证通胀明确且足够快回落"，<b>两个指标都未给出这个确证</b></div>
+  </div>
+</section>
+
+<!-- 2.4 票委 -->
+<section class="blk" id="s24">
+  <div class="bh"><span class="no">2.4</span><h2>票委态度</h2><span class="sub">现任投票委员 + 2027年换届委员</span></div>
+  <div class="q r"><span class="lbl">回答</span>委员们怎么想？<b>方向已完全一致（12:0全票加息），分歧只在节奏与幅度</b>。颜色越深越鹰。</div>
+
+  <div class="tw"><table class="memtab" id="memtab"></table></div>
+  <div class="leg">
+    <span><i class="c3"></i>极鹰 主张立即/连续加息</span>
+    <span><i class="c2"></i>偏鹰 条件触发</span>
+    <span><i class="c1"></i>温和鹰</span>
+    <span><i class="c0"></i>中立/未表态</span>
+    <span><i class="cx"></i>尚无记录</span>
+    <span class="sep"></span>
+    <span>格内数字为鹰鸽分值（3最鹰）· 浅灰底=2027年退出投票席</span>
+  </div>
+
+  <div class="pn mt"><div class="pt">今日(12/16)威廉姆斯讲话要点</div>
+    <div class="pq">金十数据 · 威廉姆斯"比任何人都更清楚阐述了美联储近几个月的鹰派转变"（Timiraos）</div>
+    <div class="g2" style="gap:10px">
+      <div style="font-size:11.5px;line-height:1.75;color:var(--ink2)">
+        <b style="color:var(--ink)">通胀：</b>"上周促使加息的数据<b>非常明确</b>"；AI热潮已<b>明显成为持续性通胀推手</b>，PPI同样显示AI领域压力加剧；<b>供应冲击传导所需时间比此前认为的更长</b>；核心服务通胀降温<b>已停滞</b>；预计2027年通胀2.5%、2029年回2%<br>
+        <b style="color:var(--ink)">就业：</b>"劳动力市场稳健，但<b>完全没有增长</b>"；<b>劳动力规模零增长</b>使盈亏平衡点尚不明确；自然失业率略低于4%；从工资增长看就业市场并不紧张；预计未来几年失业率降至3.75%
+      </div>
+      <div style="font-size:11.5px;line-height:1.75;color:var(--ink2)">
+        <b style="color:var(--ink)">政策：</b>明年可能需<b>进一步收紧</b>；<b>现在不是提供前瞻性指引的时候</b>，政策需依数据反应；<b>数据流将决定未来行动节奏</b>；不认为在降通胀方面落后于形势<br>
+        <b style="color:var(--ink)">其他：</b>关税推高的是<b>美国</b>通胀而非他国；货币政策关键在于<b>限制供给冲击的传导</b>；金融状况指数难以捕捉所需细微差别；股市走势反映围绕AI的不确定性
+      </div>
+    </div>
+    <div class="cap"><span class="k">市场解读</span> 高盛据此判断威廉姆斯暗示<b>不太可能维持渐进式加息节奏</b>，故把最后一次加息预期从3月<b>提前至1月</b></div>
+  </div>
+
+  <div class="pn mt"><div class="pt">12/9会后票委发言时间线</div>
+    <div class="pq">按发言时间倒序 · 金十数据</div>
+    <div class="tw"><table>
+      <thead><tr><th>时间</th><th>票委</th><th>鹰鸽</th><th>核心表态</th></tr></thead>
+      <tbody>
+        <tr><td>12-16</td><td><b>威廉姆斯</b><span class="mini">纽约联储·FOMC副主席</span></td><td><span class="badge bh_">最鹰</span></td><td>"数据非常明确"；AI成持续通胀推手；供应冲击传导比此前认为更长；"劳动力市场稳健但完全没有增长"；<b>现在不是提供前瞻指引的时候</b></td></tr>
+        <tr><td>12-15</td><td><b>威廉姆斯</b><span class="mini">纽约联储·FOMC副主席</span></td><td><span class="badge bh_">转鹰</span></td><td>明年可能需进一步收紧；通胀回2%时点从2028<b>推迟至2029</b>；核心服务通胀降温已停滞</td></tr>
+        <tr><td>12-15</td><td><b>鲍曼</b><span class="mini">监管副主席·常任票委</span></td><td><span class="badge bm_">中立</span></td><td>国会证词<b>未就货币政策置评</b>（聚焦AI网络风险、银行监管门槛）</td></tr>
+        <tr><td>12-14</td><td><b>穆萨莱姆</b><span class="mini">圣路易斯联储·非票委</span></td><td><span class="badge bh_">鹰</span></td><td>加息<b>数次直至2027春季</b>；核心通胀近3.5%且基础广泛；金融条件尚不具限制性；9月和12月加息旨在"取消宽松"</td></tr>
+        <tr><td>12-13</td><td><b>卡什卡里</b><span class="mini">明尼阿波利斯·轮值票委</span></td><td><span class="badge bh_">鹰</span></td><td>通胀已高企五年、即将第六年；"美联储有任务要完成，我们会完成它"；多数人预计明年至少再加两次</td></tr>
+        <tr><td>12-12</td><td><b>库克</b><span class="mini">理事·常任票委</span></td><td><span class="badge bh_">鹰</span></td><td>通胀已<b>扩大至更广泛领域</b>，迄今加息幅度<b>仍不够</b>，至少还应<b>两到三次</b>；最大担忧是通胀预期失去锚定</td></tr>
+        <tr><td>12-12</td><td><b>沃勒</b><span class="mini">理事·常任票委</span></td><td><span class="badge bh_">鹰（软化）</span></td><td>点阵图已释放适当鹰派信号故未提异议；12月+1月各25bp优于一次50bp；月均就业0–5万或是"新常态"</td></tr>
+        <tr><td>12-11</td><td><b>古尔斯比</b><span class="mini">芝加哥·2027票委</span></td><td><span class="badge bh_">偏鹰</span></td><td>支持加息，因通胀<b>可能正朝错误方向发展</b>；服务通胀驱动已从供给冲击转向<b>需求过热</b></td></tr>
+        <tr><td>12-11</td><td><b>巴尔金</b><span class="mini">里士满·2027票委</span></td><td><span class="badge bm_">中偏鹰</span></td><td>倾向渐进加息；怀疑<b>Q1企业将大幅提价</b>（汽油、柴油、航运、建材、芯片、钢铁、铝、医保）</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="pn mt"><div class="pt">2027年票委轮换：新老进出与各自观点</div>
+    <div class="pq">2027年1月生效。<b>退出投票席者仍保留点阵图投票权</b></div>
+    <div class="rot">
+      <div class="rotc out">
+        <div class="rh">退出投票席<span>仍保留点阵图投票权</span></div>
+        <div class="roti"><div class="n">哈马克<span class="score c3">鹰鸽 3</span><span class="badge bh_">极鹰</span></div>
+          <div class="x">克利夫兰联储。<b>本轮最坚定的加息派</b>——2026年7月即投反对票主张加息。主张"小幅多次"连续加息；认为现行政策"未适当限制经济"；强调企业反馈显示<b>涨价压力正在扩散而非消退</b>。</div></div>
+        <div class="roti"><div class="n">卡什卡里<span class="score c3">鹰鸽 3</span><span class="badge bh_">极鹰</span></div>
+          <div class="x">明尼阿波利斯联储。风险管理逻辑：<b>与其等待通胀恶化后被迫大幅紧缩，不如先小幅加息</b>。12/13称通胀已高企五年、即将第六年。</div></div>
+        <div class="roti"><div class="n">洛根<span class="score c3">鹰鸽 3</span><span class="badge bh_">极鹰</span></div>
+          <div class="x">达拉斯联储。主张<b>至少再加息两次25bp</b>，当前利率比"温和限制"位置至少低50bp。认为单次加息时点对长期利率影响有限——<b>市场更该盯大方向</b>。</div></div>
+        <div class="roti"><div class="n">保尔森<span class="score c2">鹰鸽 2</span><span class="badge bm_">中偏鹰</span></div>
+          <div class="x">费城联储。<b>"方向非常明确，利率需要进一步上升"</b>，但不预设节奏（不认定必须隔次会议或每次都加）。愿意考虑连续加息。</div></div>
+      </div>
+      <div class="rotc in">
+        <div class="rh">进入投票席<span>2027年1月首次行使</span></div>
+        <div class="roti"><div class="n">古尔斯比<span class="score c2">鹰鸽 2</span><span class="badge bh_">偏鹰</span></div>
+          <div class="x">芝加哥联储。<b>并不比退出者温和多少</b>——12/11称通胀"可能正朝错误方向发展"，服务通胀驱动已从供给冲击转向<b>需求过热</b>，未排除加息幅度高于通常水平。</div></div>
+        <div class="roti"><div class="n">巴尔金<span class="score c1">鹰鸽 1</span><span class="badge bm_">中偏鹰</span></div>
+          <div class="x">里士满联储。倾向<b>"缓慢而稳定"</b>；认为市场波动不足以否定加息决定；<b>怀疑Q1企业将大幅提价</b>。</div></div>
+        <div class="roti"><div class="n">戴利<span class="score c1">鹰鸽 1</span><span class="badge bm_">中偏鸽</span></div>
+          <div class="x">旧金山联储。11月表态仍需进一步收紧，但立场相对温和。<b>是四人中相对最鸽的</b>。</div></div>
+        <div class="roti"><div class="n">维纳布尔<span class="score c1">鹰鸽 1</span><span class="badge bm_">待定</span></div>
+          <div class="x">亚特兰大联储<b>代理主席</b>。正式主席人选尚未敲定，<b>立场存在不确定性</b>——未必延续前任博斯蒂克的鹰派色彩。</div></div>
+      </div>
+    </div>
+    <div class="cap"><span class="k">净影响</span> 鹰派席位 3席极鹰→约1席偏鹰，<b>提高</b>了2027年停止加息的门槛。<b>但不足以单独构成停止理由</b>：点阵图构成不变、鹰派仍有发声渠道、古尔斯比并不温和、亚特兰大人选未定。<b>真正决定变量仍是通胀</b></div>
+  </div>
+</section>
+
+<div class="foot">
+  <b>数据来源：</b>CME FedWatch（2026-12-16）、美联储官网（12月FOMC声明/SEP点阵图/沃什记者会实录PDF）、FRED、BLS、BEA、金十数据（票委发言/机构预测）、NYMEX期货结算价。　
+  <b>截止：</b>CME 2026-12-16；市场数据 2026-12-15 收盘；核心PCE 2026-10；失业率 2026-11；初请 2026-12-05周。<br>
+  <b>口径：</b>CME期望利率 = Σ(概率×区间中值)；泰勒规则 i = r*+π+0.5(π−2)+0.5(u*−u)，<b>r* 取实际中性利率 = SEP长期名义中性3.4% − 通胀目标2% = 1.4%</b>；2Y-上沿利差用FRED DGS2与DFEDTARU共同交易日。　
+  <b>免责：</b>研究分析用途，不构成投资建议。
+</div>
+
+</div>
+
+<script src="echarts.min.js"></script>
+<script src="fed_data.js"></script>
+<script src="cme_data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
