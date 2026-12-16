@@ -1,0 +1,88 @@
+name: 数据自动更新
+
+on:
+  schedule:
+    # 高频：每15分钟抓金十快讯（票委表态）与实时报价
+    - cron: '*/15 * * * *'
+    # 日频：北京时间 06:10 拉 FRED 日频序列（美债收盘后）
+    - cron: '10 22 * * *'
+    # 月频检查：每日北京时间 08:00 跑一次，有新数据才提交（核心PCE/失业率/初请）
+    - cron: '0 0 * * *'
+  workflow_dispatch:        # 手动触发
+  push:
+    branches: [main]
+    paths:
+      - 'update_data.py'
+      - '.github/workflows/update.yml'
+
+concurrency:
+  group: data-update
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 拉取 FRED 数据
+        run: python update_data.py fred
+        continue-on-error: true
+
+      - name: 拉取金十快讯与报价
+        env:
+          JIN10_TOKEN: ${{ secrets.JIN10_TOKEN }}
+        run: python update_data.py jin10
+        continue-on-error: true
+
+      - name: 校验数据完整性
+        run: |
+          python - <<'PY'
+          import json, sys
+          ok = True
+          try:
+              d = json.load(open('data/fed_data.json', encoding='utf-8'))
+              need = ['spread','spread_hist','claims','corepce','unrate','bei','snapshot']
+              miss = [k for k in need if k not in d]
+              if miss:
+                  print('✗ fed_data 缺字段:', miss); ok = False
+              else:
+                  s = d['snapshot']
+                  print('✓ fed_data 完整 | 更新 %s' % s.get('updated'))
+                  print('  2Y %s | 10Y-2Y %sbp | 核心PCE同比 %s%% | 初请4周 %s'
+                        % (s.get('DGS2',{}).get('value'), s.get('curve_10y_2y'),
+                           s.get('corepce_yoy'), s.get('claims_ma4')))
+          except Exception as e:
+              print('✗ fed_data 读取失败:', e); ok = False
+          try:
+              j = json.load(open('data/jin10.json', encoding='utf-8'))
+              n = len(j.get('fedspeak', []))
+              if n == 0:
+                  print('✗ jin10 无表态数据'); ok = False
+              else:
+                  print('✓ jin10 完整 | %d 条表态, %d 个报价' % (n, len(j.get('quotes', {}))))
+                  print('  最新: %s %s' % (j['fedspeak'][0]['time'][:16], j['fedspeak'][0]['who']))
+          except Exception as e:
+              print('✗ jin10 读取失败:', e); ok = False
+          sys.exit(0 if ok else 1)
+          PY
+
+      - name: 提交变更
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet && git diff --cached --quiet; then
+            echo "数据无变化，跳过提交"
+            exit 0
+          fi
+          git add fed_data.js data/fed_data.json jin10_data.js data/jin10.json
+          git commit -m "chore: 数据自动更新 $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git push

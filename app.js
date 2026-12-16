@@ -354,4 +354,52 @@ mk('c_claims2',{grid:{left:54,right:20,top:30,bottom:26},
      data:[{coord:[cl2.date.length-1,cl2.ma[cl2.ma.length-1]]}]}}]});
 
 
+/* ===== 2.4 实时票委表态（金十自动抓取） ===== */
+(function(){
+  var el=document.getElementById('live-fedspeak');
+  if(!el) return;
+  var J=window.JIN10;
+  if(!J||!J.fedspeak||!J.fedspeak.length){
+    el.innerHTML='<div class="cap">暂无自动抓取数据</div>';return;
+  }
+  // 按票委分组
+  var by={};
+  J.fedspeak.forEach(function(x){(by[x.who]=by[x.who]||[]).push(x);});
+  var names=Object.keys(by).sort(function(a,b){
+    return (by[b][0].voter2026?1:0)-(by[a][0].voter2026?1:0)||by[b].length-by[a].length;
+  });
+  var h='<div class="cap" style="border-top:none;margin-top:0;padding-top:0">'
+    +'<span class="k">更新</span> '+J.updated+' · 共 '+J.fedspeak.length+' 条 · '
+    +names.length+' 位票委有表态</div>';
+  h+='<div class="tw"><table><thead><tr><th style="width:88px">票委</th>'
+    +'<th style="width:128px">职务</th><th style="width:74px">投票权</th>'
+    +'<th>最新表态（按时间倒序）</th></tr></thead><tbody>';
+  names.forEach(function(n){
+    var arr=by[n], r=arr[0];
+    var badge=(r.voter2026&&r.voter2027)?'<span class="badge bh_">26+27</span>'
+      :(r.voter2026?'<span class="badge bh_">2026</span>'
+      :(r.voter2027?'<span class="badge bm_">2027</span>':'<span class="badge bm_">非票委</span>'));
+    var lines=arr.slice(0,4).map(function(x){
+      return '<div style="margin-bottom:3px"><span style="color:var(--ink3);font-size:10.5px">'
+        +x.time.slice(5,16)+'</span> '+x.text.replace(/</g,'&lt;').slice(0,130)+'</div>';
+    }).join('');
+    h+='<tr><td><b>'+n+'</b><span class="mini">'+arr.length+' 条</span></td>'
+      +'<td>'+r.role+'</td><td>'+badge+'</td><td>'+lines+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  // 实时报价条
+  if(J.quotes&&Object.keys(J.quotes).length){
+    h+='<div class="cap"><span class="k">实时报价</span> ';
+    h+=Object.keys(J.quotes).map(function(k){
+      var q=J.quotes[k], up=parseFloat(q.ups_percent);
+      return '<span style="margin-right:12px">'+q.name+' <b>'+q.close+'</b> '
+        +'<span style="color:'+(up>=0?'var(--up)':'var(--down)')+'">'
+        +(up>=0?'+':'')+q.ups_percent+'%</span></span>';
+    }).join('');
+    h+='</div>';
+  }
+  el.innerHTML=h;
+})();
+
+
 })();
