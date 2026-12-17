@@ -155,8 +155,8 @@ def update_fred():
         "ICSA": last("ICSA"), "UNRATE": last("UNRATE"),
         "PCEPILFE": last("PCEPILFE"),
         "corepce_yoy": round(cy[cs[-1]], 2) if cs and cs[-1] in cy else None,
-        "claims_ma4": round(ma[ks[-1]]) if ks and ks[-1] in ma else None,
-        "spread_2y_upper": round(d2[days[-1]] - up[days[-1]], 3) if days else None,
+        "claims_ma4": round(ma[ks[-1]] / 10000, 2) if ks and ks[-1] in ma else None,
+        "spread_2y_upper_bp": round((d2[days[-1]] - up[days[-1]]) * 100, 1) if days else None,
         "curve_10y_2y": round((d10[days[-1]] - d2[days[-1]]) * 100, 1) if days else None,
     }
 

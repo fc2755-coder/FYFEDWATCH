@@ -54,8 +54,8 @@ mk('c_cumpath',{grid:{left:48,right:20,top:30,bottom:30},
     areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(31,58,147,.28)'},{offset:1,color:'rgba(31,58,147,.02)'}])},
     markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,fontWeight:'bold'},
       data:[
-        {coord:[3,51.3],label:{color:RED,position:'top',formatter:'峰值 +51bp'}},
-        {coord:[6,36.8],label:{color:AMBER,position:'bottom',formatter:'回落至 +37bp'}}
+        {coord:[3,C.cum[3]],label:{color:RED,position:'top',formatter:'峰值 +'+C.cum[3].toFixed(0)+'bp'}},
+        {coord:[6,C.cum[6]],label:{color:AMBER,position:'bottom',formatter:'回落至 +'+C.cum[6].toFixed(0)+'bp'}}
       ]}}]});
 
 /* ===== 2.2 泰勒敏感性：网格含当前实际读数3.26%，避免读数错位 ===== */
