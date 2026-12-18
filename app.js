@@ -41,6 +41,8 @@ mk('c_cme',{grid:{left:86,right:16,top:30,bottom:56},
     emphasis:{itemStyle:{borderColor:INK,borderWidth:2.5}}}]});
 
 /* ===== 1.1 CME 累计加息路径 ===== */
+var PEAK_I=C.cum.indexOf(Math.max.apply(null,C.cum));
+var LAST_I=C.cum.length-1;
 mk('c_cumpath',{grid:{left:48,right:20,top:30,bottom:30},
   tooltip:Object.assign({trigger:'axis',formatter:function(p){
     return C.meetings[p[0].dataIndex]+' 会议<br>期望利率 <b>'+C.expected[p[0].dataIndex]+'%</b><br>累计隐含加息 <b>+'+p[0].value+'bp</b>';}},TT),
@@ -48,14 +50,14 @@ mk('c_cumpath',{grid:{left:48,right:20,top:30,bottom:30},
     axisLine:{lineStyle:{color:'#dfe2e7'}},axisTick:{show:false}},
   yAxis:{type:'value',axisLabel:{color:GRAY,fontSize:10.5,formatter:'+{value}'},splitLine:SP,axisLine:{show:false},min:0,max:60},
   series:[{name:'累计隐含加息',type:'line',data:C.cum,symbol:'circle',symbolSize:8,
-    lineStyle:{width:2.8,color:B1},itemStyle:{color:function(p){
-      return p.dataIndex===3?RED:(p.dataIndex===6?AMBER:B1);},borderColor:'#fff',borderWidth:2},
+    lineStyle:{width:2.8,color:B1},    itemStyle:{color:function(p){
+      return p.dataIndex===PEAK_I?RED:(p.dataIndex===LAST_I?AMBER:B1);},borderColor:'#fff',borderWidth:2},
     label:{show:true,position:'top',fontSize:11,fontWeight:'bold',color:INK,formatter:'+{c}'},
     areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(31,58,147,.28)'},{offset:1,color:'rgba(31,58,147,.02)'}])},
     markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,fontWeight:'bold'},
       data:[
-        {coord:[3,C.cum[3]],label:{color:RED,position:'top',formatter:'峰值 +'+C.cum[3].toFixed(0)+'bp'}},
-        {coord:[6,C.cum[6]],label:{color:AMBER,position:'bottom',formatter:'回落至 +'+C.cum[6].toFixed(0)+'bp'}}
+        {coord:[PEAK_I,C.cum[PEAK_I]],label:{color:RED,position:'top',formatter:'峰值 +'+C.cum[PEAK_I].toFixed(0)+'bp'}},
+        {coord:[LAST_I,C.cum[LAST_I]],label:{color:AMBER,position:'bottom',formatter:'回落至 +'+C.cum[LAST_I].toFixed(0)+'bp'}}
       ]}}]});
 
 /* ===== 2.2 泰勒敏感性：网格含当前实际读数3.26%，避免读数错位 ===== */
