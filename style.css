@@ -164,3 +164,11 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cmeleg span{display:inline-flex;align-items:center;gap:4px}
 .cmeleg .cl{font-weight:600;color:var(--ink2)}
 .cmeleg i{display:inline-block;width:16px;height:12px;border-radius:3px}
+
+/* 历史归档折叠块 */
+details.arch summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--ink3);
+  list-style:none;user-select:none}
+details.arch summary::before{content:'▸ ';color:var(--ink3)}
+details.arch[open] summary::before{content:'▾ '}
+details.arch summary:hover{color:var(--ink)}
+details.arch .archbody{margin-top:10px}

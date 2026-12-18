@@ -403,5 +403,73 @@ mk('c_claims2',{grid:{left:54,right:20,top:30,bottom:26},
   el.innerHTML=h;
 })();
 
+/* ===== 2.4b 今日票委聚焦 + 历史归档（自动） ===== */
+(function(){
+  var elF=document.getElementById('daily-focus');
+  var elA=document.getElementById('speak-archive');
+  var J=window.JIN10;
+  if(!elF||!J||!J.fedspeak||!J.fedspeak.length){
+    if(elF) elF.innerHTML='<div class="cap">暂无自动抓取数据</div>';
+    return;
+  }
+  function esc(s){return String(s).replace(/</g,'&lt;');}
+  function headline(t){var m=t.match(/【([^】]+)】/);return m?m[1]:'';}
+  function body(t){
+    return esc(t.replace(/【[^】]+】/g,'')
+      .replace(/金十数据\d+月\d+日讯[，,]?/g,'')
+      .replace(/\s+/g,'').trim());
+  }
+  // 按日期分组（MM/DD，倒序）
+  var byDate={};
+  J.fedspeak.forEach(function(x){
+    var d=x.time.slice(5,10).replace('-','/');
+    (byDate[d]=byDate[d]||[]).push(x);
+  });
+  var days=Object.keys(byDate).sort().reverse();
+  // ---- 今日聚焦 = 数据中最新一天 ----
+  var latest=days[0], arr=byDate[latest];
+  var spk={};
+  arr.forEach(function(x){(spk[x.who]=spk[x.who]||[]).push(x);});
+  var order=Object.keys(spk).sort(function(a,b){
+    return spk[b][0].time.localeCompare(spk[a][0].time);});
+  var h='<div class="cap" style="border-top:none;margin-top:0;padding-top:0">'
+    +'<span class="k">最新</span> '+latest.split('/')[0]+'月'+latest.split('/')[1]+'日 · 共 '
+    +arr.length+' 条 · '+order.length+' 位票委表态</div>';
+  order.forEach(function(n){
+    var a=spk[n], r=a[0];
+    var badge=(r.voter2026&&r.voter2027)?'26+27':(r.voter2026?'2026':(r.voter2027?'2027':'非票委'));
+    var items=a.slice(0,2).map(function(x){
+      var hd=headline(x.text), bd=body(x.text);
+      return '<div style="margin-top:4px;line-height:1.55">'
+        +(hd?'<b>'+esc(hd)+'</b>':'')
+        +(bd?'<span style="color:var(--ink2)">　'+(bd.length>110?bd.slice(0,110)+'…':bd)+'</span>':'')
+        +'<span style="color:var(--ink3);font-size:10px">（'+x.time.slice(11,16)+'）</span></div>';
+    }).join('');
+    h+='<div style="padding:7px 0;border-bottom:1px dashed var(--line)">'
+      +'<b>'+n+'</b><span class="mini">'+r.role+' · '+badge+' · '+a.length+'条</span>'+items+'</div>';
+  });
+  elF.innerHTML=h;
+  // ---- 历史归档（其余日期，倒序） ----
+  if(elA){
+    var ha='';
+    days.slice(1).forEach(function(d){
+      var a=byDate[d], s={};
+      a.forEach(function(x){(s[x.who]=s[x.who]||[]).push(x);});
+      ha+='<div style="padding:8px 0;border-bottom:1px dashed var(--line)">'
+        +'<b style="color:var(--ink)">'+d.split('/')[0]+'月'+d.split('/')[1]+'日</b>'
+        +'<span class="mini">'+a.length+' 条 · '+Object.keys(s).length+' 位票委</span>';
+      Object.keys(s).sort(function(a,b){
+        return s[b][0].time.localeCompare(s[a][0].time);}).forEach(function(n){
+        var x=s[n][0], hd=headline(x.text);
+        ha+='<div style="margin-top:3px;padding-left:8px;font-size:11.5px;line-height:1.55;color:var(--ink2)">'
+          +'<b style="color:var(--ink)">'+n+'</b>：'
+          +(hd?esc(hd):esc(x.text).slice(0,70)+'…')+'</div>';
+      });
+      ha+='</div>';
+    });
+    elA.innerHTML=ha||'<div class="cap">暂无更早归档</div>';
+  }
+})();
+
 
 })();
