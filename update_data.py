@@ -234,11 +234,35 @@ def jin10_call(name, args):
         return None
 
 
+# 排除规则：这些内容不是票委本人表态
+NOISE_MARKERS = [
+    "国内新闻", "国外新闻", "重要新闻汇总", "今日重点关注",
+    "美国总统特朗普", "特朗普表示", "特朗普：", "总统特朗普",
+    "白宫", "财长贝森特", "哈塞特",
+    "美元：", "黄金：", "原油：", "美股：", "欧股：",
+    "机构：", "分析师：", "市场：", "债市：", "汇市：",
+    "美联储传声筒", "传声筒", "Nick Timiraos", "Timiraos",
+    "民主党人", "据美国财经媒体", "Semafor", "ADP周度",
+    "初请失业金人数", "非农就业人数",
+]
+# 票委本人发言的标志前缀
+SPEAKER_PATTERNS = [
+    "美联储{name}", "美联储理事{name}", "美联储主席{name}",
+    "联储主席{name}", "{name}：", "【美联储{name}",
+]
+
+
 def extract_official(text):
-    """从快讯正文识别票委并提取表态"""
+    """从快讯正文识别票委本人表态（排除他人评价、新闻汇总）"""
+    # 1. 排除噪声
+    for m in NOISE_MARKERS:
+        if m in text:
+            return None
+    # 2. 必须是"某人说"的句式，不能只是被提及
     for name in OFFICIALS:
-        if name in text:
-            return name
+        for pat in SPEAKER_PATTERNS:
+            if pat.format(name=name) in text:
+                return name
     return None
 
 
@@ -246,7 +270,10 @@ def update_jin10():
     print("[金十] 开始抓取票委表态...")
     items = []
     seen = set()
-    for kw in ["美联储", "票委", "联储主席", "美联储理事"]:
+    kws = ["美联储", "票委", "联储主席", "美联储理事"]
+    # 补充各票委姓名关键词（单搜"美联储"会漏掉只提姓名的快讯）
+    kws += [n for n in OFFICIALS if n not in ("沃什", "鲍威尔")]
+    for kw in kws:
         d = jin10_call("search_flash", {"keyword": kw})
         if not d:
             continue
@@ -283,9 +310,20 @@ def update_jin10():
                             "time": q.get("time")}
     print("  票委表态 %d 条, 报价 %d 个" % (len(items), len(quotes)))
 
+    # 按票委均衡保留：每人最多 25 条，避免单人刷屏导致其他票委被截断
+    per, picked, cnt = 25, [], {}
+    for x in items:
+        n = cnt.get(x["who"], 0)
+        if n >= per:
+            continue
+        cnt[x["who"]] = n + 1
+        picked.append(x)
+    picked.sort(key=lambda z: z["time"], reverse=True)
+    print("  均衡后 %d 条, 覆盖 %d 位票委" % (len(picked), len(cnt)))
+
     out = {
         "updated": datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "fedspeak": items[:80],
+        "fedspeak": picked,
         "quotes": quotes,
         "voters2026": VOTERS_2026,
         "voters2027": VOTERS_2027,
