@@ -234,7 +234,7 @@ def jin10_call(name, args):
         return None
 
 
-# 排除规则：这些内容不是票委本人表态
+# 排除规则：这些内容不是票委本人表态（标题级）
 NOISE_MARKERS = [
     "国内新闻", "国外新闻", "重要新闻汇总", "今日重点关注",
     "美国总统特朗普", "特朗普表示", "特朗普：", "总统特朗普",
@@ -244,25 +244,49 @@ NOISE_MARKERS = [
     "美联储传声筒", "传声筒", "Nick Timiraos", "Timiraos",
     "民主党人", "据美国财经媒体", "Semafor", "ADP周度",
     "初请失业金人数", "非农就业人数",
+    # 二手转述/研报/数据快讯：标题主语是机构、分析师或数据，不是票委本人
+    "分析师", "经济学家", "大华银行", "高盛", "摩根", "巴克莱", "花旗",
+    "道明", "丰业", "汇丰", "瑞银", "野村", "贝莱德", "FxPro", "投行",
+    "机构评", "调查显示", "报告指出", "报告称", "会议纪要", "美联储纪要",
 ]
-# 票委本人发言的标志前缀
-SPEAKER_PATTERNS = [
-    "美联储{name}", "美联储理事{name}", "美联储主席{name}",
-    "联储主席{name}", "{name}：", "【美联储{name}",
+# 硬排除：正文级离谱误配（苹果CEO库克 ≠ 美联储理事库克）
+HARD_EXCLUDE = ["苹果", "iPhone", "苹果CEO", "蒂姆·库克"]
+# 票委本人发言的标志：标题必须以（美联储/联储 + 职务）+姓名 或 姓名 开头
+SPEAKER_HEAD = [
+    r"^美联储(?:理事|主席|副主席|纽约联储主席|前主席)?" + "{name}",
+    r"^联储(?:理事|主席)?" + "{name}",
+    r"^{name}[：:]",
 ]
+SPEAK_HINT = re.compile(r"[：:]|表示|称|说|预计|认为|指出|警告|呼吁|暗示|重申|敦促")
+
+
+def headline_of(text):
+    m = re.match(r"\s*【([^】]+)】", text)
+    return m.group(1) if m else text[:30]
+
+
+def headline_speaker(H, name):
+    for pat in SPEAKER_HEAD:
+        if re.match(pat.format(name=re.escape(name)), H):
+            return True
+    return False
 
 
 def extract_official(text):
-    """从快讯正文识别票委本人表态（排除他人评价、新闻汇总）"""
-    # 1. 排除噪声
+    """仅当金十标题头直接署名票委本人才认定（排除他人评价、研报转述、数据快讯）"""
+    H = headline_of(text)
     for m in NOISE_MARKERS:
+        if m in H:
+            return None
+    for m in HARD_EXCLUDE:
         if m in text:
             return None
-    # 2. 必须是"某人说"的句式，不能只是被提及
+    # 标题须含发言动词/冒号，排除"某某将赴国会作证"类事件预告
+    if not SPEAK_HINT.search(H):
+        return None
     for name in OFFICIALS:
-        for pat in SPEAKER_PATTERNS:
-            if pat.format(name=name) in text:
-                return name
+        if headline_speaker(H, name):
+            return name
     return None
 
 
