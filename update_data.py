@@ -17,7 +17,9 @@ FYFEDWATCH 数据自动更新
 import json
 import os
 import re
+import subprocess
 import sys
+import time
 import urllib.request
 from datetime import datetime, timedelta
 
@@ -38,18 +40,34 @@ def today():
 
 
 def fetch_fred(series, start=START):
-    """拉取 FRED CSV，返回 {date: value}"""
-    url = ("https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s&cosd=%s&coed=%s"
-           % (series, start, today()))
-    try:
-        raw = urllib.request.urlopen(url, timeout=60).read().decode("utf-8", "replace")
-    except Exception as e:
-        print("  [FRED] %s 失败: %s" % (series, e))
+    """拉取 FRED CSV，返回 {date: value}
+    2026-12-19 起：去掉 cosd/coed 参数（WAF 对带日期参数的请求超时）；
+    改用 curl 子进程传输（python urllib 的 TLS 指纹被 FRED 端丢弃），
+    全量拉取后本地过滤 >= start，行为与原截断一致"""
+    url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s" % series
+    raw = None
+    for attempt in range(3):  # 网络间歇性故障，重试3次
+        try:
+            p = subprocess.run(
+                ["curl", "-s", "--fail", "--max-time", "90",
+                 "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                       "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36", url],
+                capture_output=True, timeout=120)
+            if p.returncode == 0:
+                raw = p.stdout.decode("utf-8", "replace")
+                break
+            print("  [FRED] %s 第%d次失败: curl exit %d" % (series, attempt + 1, p.returncode))
+        except Exception as e:
+            print("  [FRED] %s 第%d次失败: %s" % (series, attempt + 1, e))
+        time.sleep(5 * (attempt + 1))
+    if raw is None:
         return {}
     out = {}
     for line in raw.strip().split("\n")[1:]:
         parts = line.split(",")
         if len(parts) < 2 or parts[1] in (".", ""):
+            continue
+        if parts[0] < start:
             continue
         try:
             out[parts[0]] = float(parts[1])
@@ -159,6 +177,14 @@ def update_fred():
         "spread_2y_upper_bp": round((d2[days[-1]] - up[days[-1]]) * 100, 1) if days else None,
         "curve_10y_2y": round((d10[days[-1]] - d2[days[-1]]) * 100, 1) if days else None,
     }
+
+    # 全量失败保护：核心序列大面积为空时保留旧文件，避免空快照覆盖好数据
+    CORE = ["DGS2", "DGS10", "DGS30", "DFEDTARU", "EFFR",
+            "T10YIE", "DFII10", "ICSA", "UNRATE", "PCEPILFE"]
+    good = sum(1 for k in CORE if raw.get(k))
+    if good < 5:
+        print("[FRED] 仅 %d/10 个核心序列成功，保留旧数据不覆盖" % good)
+        return None
 
     os.makedirs(DATA, exist_ok=True)
     with open(os.path.join(DATA, "fed_data.json"), "w", encoding="utf-8") as f:
