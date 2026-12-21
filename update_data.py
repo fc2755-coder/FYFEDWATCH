@@ -359,6 +359,7 @@ def update_jin10():
                             "ups_percent": q.get("ups_percent"),
                             "time": q.get("time")}
     print("  票委表态 %d 条, 报价 %d 个" % (len(items), len(quotes)))
+    print("  token: %s" % ("set" if os.environ.get("JIN10_TOKEN") else "MISSING"))
 
     # 按票委均衡保留：每人最多 25 条，避免单人刷屏导致其他票委被截断
     per, picked, cnt = 25, [], {}
@@ -378,6 +379,13 @@ def update_jin10():
         "voters2026": VOTERS_2026,
         "voters2027": VOTERS_2027,
     }
+    # 空数据保护：拉取结果异常稀薄时保留旧文件（GitHub 上 API 偶发返回空/限流）
+    # 防止空 fedspeak 覆盖好数据 → 校验失败 → 整个自动化链路停摆
+    if len(picked) < 100 or len(cnt) < 5:
+        print("[金十] 仅 %d 条/%d 位票委，疑似拉取异常，保留旧数据不覆盖"
+              % (len(picked), len(cnt)))
+        return None
+
     os.makedirs(DATA, exist_ok=True)
     with open(os.path.join(DATA, "jin10.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
