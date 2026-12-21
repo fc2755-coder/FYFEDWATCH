@@ -49,9 +49,7 @@ def fetch_fred(series, start=START):
     for attempt in range(3):  # 网络间歇性故障，重试3次
         try:
             p = subprocess.run(
-                ["curl", "-s", "--fail", "--max-time", "90",
-                 "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                       "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36", url],
+                ["curl", "-s", "--fail", "--max-time", "90", url],
                 capture_output=True, timeout=120)
             if p.returncode == 0:
                 raw = p.stdout.decode("utf-8", "replace")

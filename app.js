@@ -120,7 +120,7 @@ mk('c_claims',{grid:{left:54,right:20,top:30,bottom:26},
        label:{formatter:'转向阈值 25万',color:AMBER,fontSize:9.5,position:'end'}},
       {yAxis:221750,lineStyle:{color:RED,type:'dotted',width:1.3},
        label:{formatter:'中位 22.2万',color:RED,fontSize:9.5,position:'start'}}]},
-    markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,color:B1,fontWeight:'bold',position:'top',formatter:'19.2万（历史最低）'},
+    markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,color:B1,fontWeight:'bold',position:'top',formatter:'18.7万（历史最低）'},
      data:[{coord:[cl.date.length-1,cl.ma[cl.ma.length-1]]}]}}]});
 
 /* ===== 2.4 票委矩阵（蓝白灰） ===== */
@@ -352,7 +352,7 @@ mk('c_claims2',{grid:{left:54,right:20,top:30,bottom:26},
        label:{formatter:'转向阈值 25万',color:AMBER,fontSize:9.5,position:'end'}},
       {yAxis:221750,lineStyle:{color:RED,type:'dotted',width:1.3},
        label:{formatter:'中位 22.2万',color:RED,fontSize:9.5,position:'start'}}]},
-    markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,color:B1,fontWeight:'bold',position:'top',formatter:'19.2万'},
+    markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,color:B1,fontWeight:'bold',position:'top',formatter:'18.7万'},
      data:[{coord:[cl2.date.length-1,cl2.ma[cl2.ma.length-1]]}]}}]});
 
 
