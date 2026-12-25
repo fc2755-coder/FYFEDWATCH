@@ -60,9 +60,9 @@ mk('c_cumpath',{grid:{left:48,right:20,top:30,bottom:30},
         {coord:[LAST_I,C.cum[LAST_I]],label:{color:AMBER,position:'bottom',formatter:'回落至 +'+C.cum[LAST_I].toFixed(0)+'bp'}}
       ]}}]});
 
-/* ===== 2.2 泰勒敏感性：网格含当前实际读数3.26%，避免读数错位 ===== */
+/* ===== 2.2 泰勒敏感性：网格含当前实际读数3.41%(11月)，避免读数错位 ===== */
 var SENS=[];
-var GRID=[3.50,3.40,3.30,3.26,3.20,3.10,3.00,2.90,2.80,2.70,2.60,2.50];
+var GRID=[3.50,3.41,3.40,3.30,3.26,3.20,3.10,3.00,2.90,2.80,2.70,2.60,2.50];
 GRID.forEach(function(pi){
   var t=1.4+pi+0.5*(pi-2)+0.5*(4.2-4.0);
   SENS.push([pi.toFixed(2),Math.round((t-4.25)*100)]);
@@ -80,7 +80,7 @@ mk('c_sens',{grid:{left:48,right:20,top:30,bottom:32},
     data:[{yAxis:0,label:{formatter:'0 = 无需加息',color:GRAY,fontSize:9.5,position:'end'}}]},
    markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,fontWeight:'bold'},
     data:[
-     {coord:['3.26',114],label:{color:B1,position:'top',formatter:'当前3.26% → +114bp'}},
+     {coord:['3.41',137],label:{color:B1,position:'top',formatter:'当前3.41%(11月) → +137bp'}},
      {coord:['2.70',30],label:{color:AMBER,position:'top',formatter:'SEP预测2.7% → +30bp'}}
     ]}}]});
 
@@ -120,7 +120,7 @@ mk('c_claims',{grid:{left:54,right:20,top:30,bottom:26},
        label:{formatter:'转向阈值 25万',color:AMBER,fontSize:9.5,position:'end'}},
       {yAxis:221750,lineStyle:{color:RED,type:'dotted',width:1.3},
        label:{formatter:'中位 22.2万',color:RED,fontSize:9.5,position:'start'}}]},
-    markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,color:B1,fontWeight:'bold',position:'top',formatter:'18.7万（历史最低）'},
+    markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,color:B1,fontWeight:'bold',position:'top',formatter:'18.45万（历史最低）'},
      data:[{coord:[cl.date.length-1,cl.ma[cl.ma.length-1]]}]}}]});
 
 /* ===== 2.4 票委矩阵（蓝白灰） ===== */
@@ -170,18 +170,18 @@ mk('c_bei',{grid:{left:46,right:20,top:28,bottom:26},
     label:{formatter:'2%目标（锚定线）',color:GREEN,fontSize:9.5,position:'start'},data:[{yAxis:2}]},
    markLine:{silent:true,symbol:'none',lineStyle:{color:RED,type:'dotted',width:1.4},
     label:{formatter:'2.5%脱锚警戒',color:RED,fontSize:9.5,position:'start'},data:[{yAxis:2.5}]},
-   markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,color:TEAL,fontWeight:'bold',position:'top',formatter:'当前 2.07%'},
+   markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,color:TEAL,fontWeight:'bold',position:'top',formatter:'当前 2.17%'},
     data:[{coord:[bei.date.length-1,bei.v[bei.v.length-1]]}]}}]});
 
 /* ===== 2.2 泰勒动态推演：加息路径的自我收敛 ===== */
 var DYN=[
- {k:'静态基准 2026-12',pi:3.26,u:4.0,pol:4.25},
- {k:'A·加息1次 2027-01',pi:3.26,u:4.0,pol:4.50},
- {k:'A·加息1次 2027-06',pi:2.96,u:4.1,pol:4.50},
- {k:'A·加息1次 2027-12',pi:2.81,u:4.2,pol:4.50},
- {k:'B·加息2次 2027-03',pi:3.26,u:4.0,pol:4.75},
- {k:'B·加息2次 2027-06',pi:2.96,u:4.1,pol:4.75},
- {k:'B·加息2次 2027-09',pi:2.76,u:4.3,pol:4.75},
+ {k:'静态基准 2026-12',pi:3.41,u:4.0,pol:4.25},
+ {k:'A·加息1次 2027-01',pi:3.41,u:4.0,pol:4.50},
+ {k:'A·加息1次 2027-06',pi:3.11,u:4.1,pol:4.50},
+ {k:'A·加息1次 2027-12',pi:2.96,u:4.2,pol:4.50},
+ {k:'B·加息2次 2027-03',pi:3.41,u:4.0,pol:4.75},
+ {k:'B·加息2次 2027-06',pi:3.11,u:4.1,pol:4.75},
+ {k:'B·加息2次 2027-09',pi:2.91,u:4.3,pol:4.75},
  {k:'B·加息2次 2027-12',pi:2.70,u:4.2,pol:4.75}
 ];
 DYN.forEach(function(d){d.t=1.4+d.pi+0.5*(d.pi-2)+0.5*(4.2-d.u);d.gap=Math.round((d.t-d.pol)*100);});
@@ -352,7 +352,7 @@ mk('c_claims2',{grid:{left:54,right:20,top:30,bottom:26},
        label:{formatter:'转向阈值 25万',color:AMBER,fontSize:9.5,position:'end'}},
       {yAxis:221750,lineStyle:{color:RED,type:'dotted',width:1.3},
        label:{formatter:'中位 22.2万',color:RED,fontSize:9.5,position:'start'}}]},
-    markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,color:B1,fontWeight:'bold',position:'top',formatter:'18.7万'},
+    markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,color:B1,fontWeight:'bold',position:'top',formatter:'18.45万'},
      data:[{coord:[cl2.date.length-1,cl2.ma[cl2.ma.length-1]]}]}}]});
 
 
