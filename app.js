@@ -48,7 +48,8 @@ mk('c_cumpath',{grid:{left:48,right:20,top:30,bottom:30},
     return C.meetings[p[0].dataIndex]+' 会议<br>期望利率 <b>'+C.expected[p[0].dataIndex]+'%</b><br>累计隐含加息 <b>+'+p[0].value+'bp</b>';}},TT),
   xAxis:{type:'category',data:C.meetings,axisLabel:{color:'#5a6170',fontSize:11},
     axisLine:{lineStyle:{color:'#dfe2e7'}},axisTick:{show:false}},
-  yAxis:{type:'value',axisLabel:{color:GRAY,fontSize:10.5,formatter:'+{value}'},splitLine:SP,axisLine:{show:false},min:0,max:60},
+  yAxis:{type:'value',axisLabel:{color:GRAY,fontSize:10.5,formatter:'+{value}'},splitLine:SP,axisLine:{show:false},min:0,
+    max:Math.ceil(Math.max.apply(null,C.cum)*1.12/10)*10},
   series:[{name:'累计隐含加息',type:'line',data:C.cum,symbol:'circle',symbolSize:8,
     lineStyle:{width:2.8,color:B1},    itemStyle:{color:function(p){
       return p.dataIndex===PEAK_I?RED:(p.dataIndex===LAST_I?AMBER:B1);},borderColor:'#fff',borderWidth:2},
@@ -56,7 +57,7 @@ mk('c_cumpath',{grid:{left:48,right:20,top:30,bottom:30},
     areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(31,58,147,.28)'},{offset:1,color:'rgba(31,58,147,.02)'}])},
     markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,fontWeight:'bold'},
       data:[
-        {coord:[PEAK_I,C.cum[PEAK_I]],label:{color:RED,position:'top',formatter:'峰值 +'+C.cum[PEAK_I].toFixed(0)+'bp'}},
+        {coord:[PEAK_I,C.cum[PEAK_I]],label:{color:RED,position:'top',offset:[0,-14],formatter:'峰值 +'+C.cum[PEAK_I].toFixed(0)+'bp'}},
         {coord:[LAST_I,C.cum[LAST_I]],label:{color:AMBER,position:'bottom',formatter:'回落至 +'+C.cum[LAST_I].toFixed(0)+'bp'}}
       ]}}]});
 
