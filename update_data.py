@@ -86,11 +86,123 @@ def annualized(d, months):
             for i in range(months, len(ks)) if d[ks[i - months]]}
 
 
+# ---------- 官方直连源（2026-12-30 起）：财政部官网 + NY Fed，FRED 降为回退 ----------
+def _curl(url, tries=3):
+    for attempt in range(tries):
+        try:
+            p = subprocess.run(
+                ["curl", "-s", "--fail", "--max-time", "90", url],
+                capture_output=True, timeout=120)
+            if p.returncode == 0:
+                return p.stdout.decode("utf-8", "replace")
+            print("  [SRC] curl 第%d次失败 exit %d: %s" % (attempt + 1, p.returncode, url[:70]))
+        except Exception as e:
+            print("  [SRC] 第%d次失败: %s" % (attempt + 1, e))
+        time.sleep(5 * (attempt + 1))
+    return None
+
+
+def _usdate(s):
+    m, d, y = s.split("/")
+    return "%s-%02d-%02d" % (y, int(m), int(d))
+
+
+def fetch_treasury():
+    """财政部官网日度收益率曲线（名义+实际）。比 FRED 早约1个交易日（当日ET收盘后更新）。
+    返回 {DGS2,DGS10,DGS30,DFII10,T10YIE: {date:value}}；名义2/10/30Y，实际10Y(=DFII10同口径)，
+    T10YIE = 名义10Y − 实际10Y。裸 curl（勿加浏览器UA）。"""
+    nom, real = {}, {}
+    for y in range(2018, 2027):
+        for kind, store in (("daily_treasury_yield_curve", nom),
+                            ("daily_treasury_real_yield_curve", real)):
+            url = ("https://home.treasury.gov/resource-center/data-chart-center/"
+                   "interest-rates/daily-treasury-rates.csv/%d/all?type=%s"
+                   "&field_tdr_date_value=%d&page&_format=csv" % (y, kind, y))
+            raw = _curl(url)
+            if not raw:
+                continue
+            import csv as _csv
+            import io as _io
+            for row in _csv.DictReader(_io.StringIO(raw)):
+                try:
+                    dt = _usdate(row["Date"])
+                except Exception:
+                    continue
+                if kind == "daily_treasury_yield_curve":
+                    for col, key in (("2 Yr", "DGS2"), ("10 Yr", "DGS10"), ("30 Yr", "DGS30")):
+                        v = (row.get(col) or "").strip()
+                        if v:
+                            try:
+                                store.setdefault(key, {})[dt] = float(v)
+                            except ValueError:
+                                pass
+                else:
+                    v = (row.get("10 YR") or "").strip()
+                    if v:
+                        try:
+                            store.setdefault("DFII10", {})[dt] = float(v)
+                        except ValueError:
+                            pass
+    out = {"DGS2": nom.get("DGS2", {}), "DGS10": nom.get("DGS10", {}),
+           "DGS30": nom.get("DGS30", {}), "DFII10": real.get("DFII10", {})}
+    n10, r10 = out["DGS10"], out["DFII10"]
+    out["T10YIE"] = {k: round(n10[k] - r10[k], 2) for k in sorted(set(n10) & set(r10))}
+    return out
+
+
+def fetch_nyfed():
+    """NY Fed 官方 API：EFFR + 联邦基金目标区间上下限（T+1上午发布，直连源头）。"""
+    raw = _curl("https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json"
+                "?startDate=%s&endDate=%s" % (START, today()))
+    if not raw:
+        return None
+    try:
+        j = json.loads(raw)
+    except ValueError:
+        return None
+    effr, up, lo = {}, {}, {}
+    for r in j.get("refRates", []):
+        if r.get("type") != "EFFR" or r.get("percentRate") is None:
+            continue
+        d = r.get("effectiveDate")
+        if not d:
+            continue
+        effr[d] = r["percentRate"]
+        if r.get("targetRateTo") is not None:
+            up[d] = r["targetRateTo"]
+            lo[d] = r.get("targetRateFrom")
+    return {"EFFR": effr, "DFEDTARU": up, "DFEDTARL": lo}
+
+
 def update_fred():
-    print("[FRED] 开始拉取...")
+    print("[利率源] 主源: 财政部官网+NY Fed（官方直连），FRED 回退...")
+    src_rate, src_effr = "fred", "fred"
+    tr = fetch_treasury()
+    ny = fetch_nyfed()
     raw = {}
-    for s in FRED_DAILY + FRED_WEEKLY + FRED_MONTHLY:
+    if tr and tr.get("DGS10"):
+        for k in ("DGS2", "DGS10", "DGS30", "DFII10", "T10YIE"):
+            raw[k] = tr.get(k, {})
+        src_rate = "treasury.gov"
+    if ny and ny.get("EFFR"):
+        for k in ("EFFR", "DFEDTARU", "DFEDTARL"):
+            raw[k] = ny[k]
+        src_effr = "newyorkfed.org"
+    # 官方源未覆盖/部分缺口的日频序列 → FRED 回退；T10YIE/DFII10 用 FRED 补缺
+    for s in FRED_DAILY:
+        if not raw.get(s):
+            raw[s] = fetch_fred(s)
+            print("  [FRED回退] %s %d 点" % (s, len(raw[s])))
+    if raw.get("T10YIE") and src_rate == "treasury.gov":
+        for d, v in fetch_fred("T10YIE").items():
+            raw["T10YIE"].setdefault(d, v)
+    if raw.get("DFII10") and src_rate == "treasury.gov":
+        for d, v in fetch_fred("DFII10").items():
+            raw["DFII10"].setdefault(d, v)
+    for s in FRED_WEEKLY + FRED_MONTHLY:
         raw[s] = fetch_fred(s)
+    print("  利率源: %s | EFFR源: %s" % (src_rate, src_effr))
+    for s in FRED_WEEKLY + FRED_MONTHLY:
         print("  %-10s %d 点, 末值 %s" % (
             s, len(raw[s]), list(raw[s].items())[-1] if raw[s] else "无"))
 
@@ -165,6 +277,7 @@ def update_fred():
 
     out["snapshot"] = {
         "updated": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "src_rate": src_rate, "src_effr": src_effr,
         "DGS2": last("DGS2"), "DGS10": last("DGS10"), "DGS30": last("DGS30"),
         "DFEDTARU": last("DFEDTARU"), "EFFR": last("EFFR"),
         "T10YIE": last("T10YIE"), "DFII10": last("DFII10"),
