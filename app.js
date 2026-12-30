@@ -171,7 +171,7 @@ mk('c_bei',{grid:{left:46,right:20,top:28,bottom:26},
     label:{formatter:'2%目标（锚定线）',color:GREEN,fontSize:9.5,position:'start'},data:[{yAxis:2}]},
    markLine:{silent:true,symbol:'none',lineStyle:{color:RED,type:'dotted',width:1.4},
     label:{formatter:'2.5%脱锚警戒',color:RED,fontSize:9.5,position:'start'},data:[{yAxis:2.5}]},
-   markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,color:TEAL,fontWeight:'bold',position:'top',formatter:'当前 2.17%'},
+   markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,color:TEAL,fontWeight:'bold',position:'top',formatter:'当前 '+bei.v[bei.v.length-1].toFixed(2)+'%'},
     data:[{coord:[bei.date.length-1,bei.v[bei.v.length-1]]}]}}]});
 
 /* ===== 2.2 泰勒动态推演：加息路径的自我收敛 ===== */
